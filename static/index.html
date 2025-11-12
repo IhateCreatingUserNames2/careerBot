@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerBot - Seu Assistente de Carreira</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="header">
+            <h1>🚀 CareerBot v2.0</h1>
+            <p>Seu assistente de carreira com IA</p>
+        </div>
+
+        <!-- PAINEL DE CONTROLE v2.0 -->
+        <div id="cv-panel">
+            <div class="panel-header" onclick="togglePanel()">
+                <h3>📄 Gerenciar Currículo & Vagas</h3>
+                <span id="toggle-icon">▼</span>
+            </div>
+
+            <div id="panel-content" class="panel-content">
+                <div class="section-title">1. Escolha um Template:</div>
+                <div id="templates"></div>
+                <button onclick="useTemplate()" class="btn-primary action-btn">Usar Template Selecionado</button>
+
+               <div class="divider">OU</div>
+
+    <div class="section-title">2. Carregue seu CV:</div>
+    <div class="upload-options"> <!-- Wrapper para organizar -->
+        <!-- Opção 1: Arquivo Digital -->
+        <input type="file" id="cvFile" class="upload-input" accept=".pdf,.docx,.txt">
+        <button onclick="uploadCVToContext()" class="btn-secondary action-btn">Carregar CV Digital</button>
+
+        <!-- ADICIONADO v2.3: Opção 2: Foto do CV -->
+        <input type="file" id="cvImage" class="upload-input" accept="image/*" style="margin-top: 10px;">
+        <button onclick="extractCVFromImage()" class="btn-primary action-btn">Extrair CV da Foto</button>
+    </div>
+
+    <div class="divider" style="margin-top: 20px;"></div>
+
+    <div class="section-title">3. Busque Vagas:</div>
+    <input type="text" id="jobPosition" placeholder="Ex: Desenvolvedor Python" class="input-field">
+    <input type="text" id="jobLocation" placeholder="Ex: São Paulo, SP (ou Remoto)" class="input-field">
+    <button onclick="searchJobs()" class="btn-search action-btn">🔍 Buscar por Cargo</button>
+
+    <!-- ADICIONADO v2.3: Novo botão de busca por CV -->
+    <button onclick="searchJobsFromCV()" class="btn-primary action-btn" style="margin-top: 10px;">
+        🤖 Buscar Vagas com Meu CV
+    </button>
+
+    <div id="status"></div>
+            </div>
+        </div>
+
+        <div id="chat"></div>
+
+        <div id="input-area">
+            <form id="input-form" onsubmit="sendMsg(event)">
+                <input type="text" id="message" placeholder="Digite sua mensagem..." autocomplete="off">
+                <button type="submit">Enviar</button>
+            </form>
+             <button id="export-pdf-btn" onclick="exportChatToPDF()" title="Exportar conversa para PDF">
+        📄 PDF
+    </button>
+        </div>
+    </div>
+
+    <script src="static/script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
